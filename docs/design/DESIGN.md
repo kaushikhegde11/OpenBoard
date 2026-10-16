@@ -1,6 +1,6 @@
 # OpenBoard design system
 
-OpenBoard is a tool for collecting and arranging visual references. The interface's job is to step back and let the images lead. Everything here serves that: one quiet neutral palette, one off-black primary, pastel colour only where it carries meaning, and floating controls that sit over the work rather than boxing it in.
+OpenBoard is a tool for collecting and arranging visual references, so the interface stays out of the images' way. It uses one quiet neutral palette, one off-black primary, pastel colour only where it carries meaning, and floating controls that sit over the work instead of boxing it in.
 
 Files in this folder:
 
@@ -17,9 +17,9 @@ The source of truth is `src/styles.css` (the `:root` block and its `prefers-colo
 
 1. **Images first.** Chrome is neutral and low-contrast so references keep their own colour. Controls float over content instead of sitting in bands.
 2. **One primary.** The only "brand" colour is off-black (`#18181a`), which flips to off-white (`#ededec`) in dark mode. It marks the primary action, the active view and selection.
-3. **Colour means something.** Pastels appear only for tag identity and for states (error, delete, success, warning). Never decoration.
+3. **Colour means something.** Pastels mark tag identity and states (error, delete, success, warning), and nothing else.
 4. **Quiet until touched.** Secondary actions (rename, delete, add child) appear on hover or focus; hints use the muted tone.
-5. **Every state designed.** Loading skeletons, empty states with a next step, errors that name the fix, disabled states, focus rings.
+5. **Every state designed.** Loading shows skeletons, empty states offer a next step, errors name the fix, and disabled and focused controls look different from idle ones.
 
 ## Colour
 

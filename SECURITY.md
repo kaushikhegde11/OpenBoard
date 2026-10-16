@@ -1,6 +1,6 @@
 # Security
 
-OpenBoard is a single-user app that runs on your own computer and reads and writes files in one folder. This page covers what it protects against, what was checked, and how to host it safely.
+OpenBoard is a single-user app that runs on your own computer and reads and writes files in one folder.
 
 ## Threat model
 
@@ -38,10 +38,10 @@ Run `npm audit` yourself after `npm install`; new advisories appear over time.
 
 ## Hosting safely
 
-1. **Just you, on this computer:** the defaults (`HOST=127.0.0.1`) are the safest option.
+1. **Only you, on this computer:** the defaults (`HOST=127.0.0.1`) are the safest option.
 2. **Your other devices, anywhere (recommended):** keep `HOST=127.0.0.1` and use [Tailscale](https://tailscale.com) (free personal plan) with `tailscale serve --bg 5173`. Only devices signed in to your Tailscale account can reach it, traffic is encrypted, and you get a real `https://` address. Add that name to `OPENBOARD_ALLOWED_HOSTS`.
 3. **Your home network:** set `HOST=0.0.0.0` **and** a long `OPENBOARD_PASSCODE`. Plain `http://` on a LAN is not encrypted, so only do this on a network you trust.
-4. **Never** port-forward OpenBoard to the public internet. It's built for one person, not for public hosting.
+4. **Never** port-forward OpenBoard to the public internet. It has one passcode and no user accounts, so anyone who guesses the passcode gets full access.
 
 ## Reporting a vulnerability
 

@@ -1,6 +1,6 @@
 # OpenBoard
 
-**A local-first moodboard.** Your images stay as plain files in a folder you choose. OpenBoard adds tags, folders, notes and source links, a free canvas for every section, a masonry grid that resizes smoothly, and a mind map of how it all connects. No account and no cloud: it runs on your own computer.
+**A local-first moodboard.** Your images stay as plain files in a folder you choose. OpenBoard adds tags, folders, notes and source links, a free canvas for every section, a masonry grid that resizes smoothly, and a mind map of how it all connects. It runs on your own computer, with no account and no cloud.
 
 ![OpenBoard grid view in light mode](docs/screenshots/grid-light.webp)
 
@@ -14,15 +14,15 @@
 
 ## Features
 
-- **Your files, untouched.** Point OpenBoard at any folder. Images stay where they are, and its own data lives in a hidden `.openboard/` folder beside them.
-- **Tags and folders.** Nested tags, plus folders that work like collections, so one image can sit in several folders without being copied.
-- **Three ways to look at every section:** a masonry **Grid** with a smooth size slider, a free-form **Canvas** (each folder, tag and Untagged can have its own), and a **Mind map** of tags or folders with thumbnails.
-- **Adding images:** drag and drop, paste with ⌘V (including screenshots), or choose files. A card asks for tags, folders, a "why I like it" note and a source link, and nothing is saved until you confirm.
-- **Fuzzy search** across names, tags, folders, notes and links. It handles typos, missing letters and any word order.
-- **Sort and filter** on every page, by folder, tag, file type, untagged, or has a source link.
-- **Lean storage.** Each image is stored once (duplicates are detected), with one small cached thumbnail, and deleting moves files to a trash folder instead of erasing them.
-- **Live folder sync.** Files you copy into the folder from Finder or Explorer show up immediately.
-- **Light and dark** themes that follow your system, a phone layout, keyboard shortcuts, and reduced-motion support.
+- Point OpenBoard at any folder. Your images stay where they are, and OpenBoard keeps its own data in a hidden `.openboard/` folder beside them.
+- Tag images (tags can nest) and group them in folders. Folders work like collections, so one image can sit in several without being copied.
+- View every section three ways: a masonry grid with a smooth size slider, a free-form canvas (each folder, tag and Untagged gets its own), or a mind map of tags or folders with thumbnails.
+- Add images by dragging them in, pasting with ⌘V (screenshots work too) or choosing files. A card asks for tags, folders, a "why I like it" note and a source link, and nothing is saved until you confirm.
+- Fuzzy search finds names, tags, folders, notes and links even with typos, missing letters or words out of order.
+- Sort and filter any page by folder, tag, file type, untagged, or having a source link.
+- Each image is stored once (duplicates are detected) with one small cached thumbnail. Deleting moves files to a trash folder instead of erasing them.
+- Files you copy into the folder from Finder or Explorer show up immediately.
+- Light and dark themes follow your system, and there's a phone layout, keyboard shortcuts and reduced-motion support.
 
 ## Quick start
 
