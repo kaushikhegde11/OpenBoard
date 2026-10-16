@@ -1,0 +1,32 @@
+{
+  "name": "openboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/index.js",
+    "build": "vite build",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env server/index.js",
+    "demo:reset": "node scripts/make-demo-board.mjs",
+    "update": "git pull && npm install && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@xyflow/react": "^12.12.0",
+    "d3-hierarchy": "^3.1.2",
+    "express": "^4.22.3",
+    "motion": "^14.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.4"
+  },
+  "description": "A local-first moodboard: your images stay as plain files in a folder; OpenBoard adds tags, folders, notes, a canvas per section, a masonry grid and a mind map.",
+  "engines": {
+    "node": ">=20.6"
+  }
+}

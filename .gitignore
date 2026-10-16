@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.DS_Store
+
+# Your own board (default OPENBOARD_DIR) never goes into git
+/board/
+
+# The demo board keeps its images; generated data does not
+examples/demo-board/.openboard/thumbs/
+examples/demo-board/.openboard/trash/
+examples/demo-board/.openboard/*.tmp

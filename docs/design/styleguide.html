@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBoard style guide</title>
+<style>
+  /* Tokens mirror src/styles.css. The app ships Geist; this page falls back to the system sans if Geist isn't installed. */
+  :root {
+    --font: 'Geist', 'Geist Variable', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --bg: #f6f6f5; --panel: #fbfbfa; --raised: #fefefe; --hover: #efefed; --press: #e7e7e4;
+    --line: #e7e7e4; --line-strong: #cfcfcb; --text: #18181a; --text-2: #48484c; --muted: #707075;
+    --accent: #18181a; --accent-ink: #fafaf9; --accent-soft: rgba(24, 24, 26, 0.07);
+    --danger: #9a3a30; --danger-bg: #fbe6e3; --success: #2f6a40; --success-bg: #e3f2e7; --warn: #7f5d1c; --warn-bg: #f9efd9;
+    --shadow-float: 0 1px 2px rgba(24, 24, 26, 0.06), 0 8px 24px -6px rgba(24, 24, 26, 0.12);
+    --r-sm: 6px; --r-md: 10px; --r-pill: 999px; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121213; --panel: #18181a; --raised: #212123; --hover: #26262a; --press: #2e2e32; --line: #2a2a2e; --line-strong: #444449; --text: #ededec; --text-2: #c4c4c6; --muted: #96969b; --accent: #ededec; --accent-ink: #18181a; --accent-soft: rgba(237, 237, 236, 0.09); --danger: #f0a69c; --danger-bg: rgba(240, 166, 156, 0.13); --success: #a3d8b0; --success-bg: rgba(163, 216, 176, 0.12); --warn: #e9cb8e; --warn-bg: rgba(233, 203, 142, 0.12); --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 30px -8px rgba(0, 0, 0, 0.6); color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #121213; --panel: #18181a; --raised: #212123; --hover: #26262a; --press: #2e2e32; --line: #2a2a2e; --line-strong: #444449; --text: #ededec; --text-2: #c4c4c6; --muted: #96969b; --accent: #ededec; --accent-ink: #18181a; --accent-soft: rgba(237, 237, 236, 0.09); --danger: #f0a69c; --danger-bg: rgba(240, 166, 156, 0.13); --success: #a3d8b0; --success-bg: rgba(163, 216, 176, 0.12); --warn: #e9cb8e; --warn-bg: rgba(233, 203, 142, 0.12); --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 30px -8px rgba(0, 0, 0, 0.6); color-scheme: dark; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 80px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: 15px; font-weight: 600; margin: 56px 0 14px; letter-spacing: -0.01em; }
+  p.lead { color: var(--text-2); max-width: 60ch; margin: 8px 0 0; }
+  .muted { color: var(--muted); }
+  code { font: 12px ui-monospace, 'SF Mono', Menlo, monospace; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--panel); }
+  .chip-color { height: 64px; border-bottom: 1px solid var(--line); }
+  .swatch div:last-child { padding: 8px 10px 10px; display: grid; gap: 2px; font-size: 12px; }
+  .swatch strong { font-weight: 600; font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .type-row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  button { font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--raised); font-weight: 500; transition: background-color 120ms var(--ease); }
+  button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+  button.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dock { display: flex; gap: 8px; align-items: center; padding: 28px; border-radius: var(--r-md); background: linear-gradient(135deg, #a3c3ea, #e5abd0 60%, #f5c28e); }
+  .pill { height: 40px; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--raised) 84%, transparent); backdrop-filter: blur(14px); box-shadow: var(--shadow-float); }
+  .pill.title { padding: 0 16px; font-weight: 600; gap: 8px; }
+  .pill.title span { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .seg button { height: 32px; border: none; border-radius: var(--r-pill); background: none; color: var(--text-2); padding: 0 14px; }
+  .seg button.on { background: var(--accent); color: var(--accent-ink); }
+  .pill.action { padding: 0 16px; color: var(--text-2); font-weight: 500; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--c) 32%, transparent); }
+  .tag.partial { background: transparent; box-shadow: inset 0 0 0 1px var(--c); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(24, 24, 26, 0.1); }
+  .state { padding: 8px 12px; border-radius: var(--r-sm); font-size: 13px; }
+  .grid-demo { display: flex; gap: 16px; flex-wrap: wrap; }
+  .box { width: 120px; height: 80px; display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+  .box.r6 { border-radius: 6px; border: 1px solid var(--line-strong); }
+  .box.r10 { border-radius: 10px; border: 1px solid var(--line-strong); }
+  .box.float { border-radius: 10px; background: var(--raised); box-shadow: var(--shadow-float); }
+  .theme { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); }
+  .theme button { height: 26px; border: none; border-radius: var(--r-pill); background: none; color: var(--muted); }
+  .theme button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--text-2); }
+  @media (max-width: 640px) { .type-row { grid-template-columns: 1fr; gap: 2px; } h1 { font-size: 26px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>OpenBoard style guide</h1>
+      <p class="lead">Neutral greys, one off-black primary, pastel colour only for tags and states. The interface steps back so the images lead.</p>
+    </div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-set="light">Light</button>
+      <button type="button" data-set="dark">Dark</button>
+      <button type="button" data-set="auto">System</button>
+    </div>
+  </header>
+
+  <h2>Neutrals and primary</h2>
+  <div class="swatches" id="neutrals"></div>
+
+  <h2>States</h2>
+  <div class="row">
+    <div class="state" style="background:var(--danger-bg);color:var(--danger)">Couldn't add hero.png: it isn't a readable image.</div>
+    <div class="state" style="background:var(--success-bg);color:var(--success)">Added 3 images</div>
+    <div class="state" style="background:var(--warn-bg);color:var(--warn)">Uploading 2 of 4</div>
+  </div>
+
+  <h2>Tag palette</h2>
+  <div class="swatches" id="tags"></div>
+  <div class="row" style="margin-top:14px">
+    <span class="tag" style="--c:#f2a7a0"><i class="dot"></i>poster</span>
+    <span class="tag" style="--c:#a3c3ea"><i class="dot"></i>type</span>
+    <span class="tag partial" style="--c:#acd3a2"><i class="dot"></i>texture <span class="muted">2/3</span></span>
+  </div>
+
+  <h2>Type</h2>
+  <div class="type-row"><span class="muted">Dialog title · 16 / 600</span><span style="font-size:16px;font-weight:600">Add 3 images</span></div>
+  <div class="type-row"><span class="muted">Page title · 14–15 / 600</span><span style="font-size:15px;font-weight:600">Folders › Posters</span></div>
+  <div class="type-row"><span class="muted">Body · 13 / 400</span><span style="font-size:13px">Drop images on a folder to add them. One image can sit in several folders.</span></div>
+  <div class="type-row"><span class="muted">Label · 12 / 500</span><span style="font-size:12px;font-weight:500;color:var(--text-2)">Why I like it</span></div>
+  <div class="type-row"><span class="muted">Caption · 11.5 / 400</span><span style="font-size:11.5px;color:var(--muted)">Where these images came from. Optional.</span></div>
+
+  <h2>Buttons</h2>
+  <div class="row">
+    <button class="primary">Add image</button>
+    <button>Skip</button>
+    <button class="danger">Move to trash</button>
+    <button disabled style="opacity:.45;cursor:default">Saving</button>
+  </div>
+
+  <h2>Floating view dock</h2>
+  <div class="dock" style="justify-content:space-between;flex-wrap:wrap">
+    <div class="pill title">All images <span>12 images</span></div>
+    <div class="pill seg"><button class="on">Grid</button><button>Canvas</button><button>Mind map</button></div>
+    <div class="pill action">Make canvas</div>
+  </div>
+
+  <h2>Shape and elevation</h2>
+  <div class="grid-demo">
+    <div class="box r6">6px · controls</div>
+    <div class="box r10">10px · surfaces</div>
+    <div class="box float">shadow · floating</div>
+  </div>
+
+  <h2>Motion</h2>
+  <table>
+    <tr><th>Moment</th><th>Spec</th></tr>
+    <tr><td>Easing</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
+    <tr><td>Hover, press, popover</td><td>100–160ms</td></tr>
+    <tr><td>Dialog rise, panel slide, toast</td><td>200–240ms</td></tr>
+    <tr><td>Grid tiles</td><td>Spring: stiffness 620, damping 50, mass 0.55. Gap is 5.5% of tile size (8–22px)</td></tr>
+    <tr><td>Reduced motion</td><td>Everything collapses to about 1ms</td></tr>
+  </table>
+</main>
+<script>
+  const neutrals = [
+    ['bg', '#f6f6f5', '#121213', 'App background'], ['panel', '#fbfbfa', '#18181a', 'Sidebar, cards'], ['raised', '#fefefe', '#212123', 'Inputs, pills'],
+    ['hover', '#efefed', '#26262a', 'Hover, placeholders'], ['line', '#e7e7e4', '#2a2a2e', 'Borders'], ['line-strong', '#cfcfcb', '#444449', 'Focus, edges'],
+    ['text', '#18181a', '#ededec', 'Primary text'], ['text-2', '#48484c', '#c4c4c6', 'Secondary text'], ['muted', '#707075', '#96969b', 'Hints, counts'],
+    ['accent', '#18181a', '#ededec', 'The one primary'],
+  ];
+  const tags = [['Rose', '#f2a7a0'], ['Apricot', '#f5c28e'], ['Butter', '#e8d58a'], ['Sage', '#acd3a2'], ['Mint', '#95cdc2'], ['Sky', '#a3c3ea'], ['Lavender', '#bcb1e8'], ['Pink', '#e5abd0'], ['Sand', '#cdbca9']];
+  const card = (fill, name, lines) => `<div class="swatch"><div class="chip-color" style="background:${fill}"></div><div><strong>${name}</strong>${lines.map((l) => `<code class="muted">${l}</code>`).join('')}</div></div>`;
+  document.getElementById('neutrals').innerHTML = neutrals.map(([n, l, d, use]) => card(`var(--${n})`, `--${n}`, [`light ${l}`, `dark ${d}`, use])).join('');
+  document.getElementById('tags').innerHTML = tags.map(([n, h]) => card(h, n, [h])).join('');
+  const setTheme = (t) => {
+    if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+    document.querySelectorAll('.theme button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === t)));
+  };
+  document.querySelectorAll('.theme button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.set)));
+  setTheme('auto');
+</script>
+</body>
+</html>

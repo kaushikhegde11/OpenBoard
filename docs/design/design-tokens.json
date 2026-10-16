@@ -1,0 +1,92 @@
+{
+  "$description": "OpenBoard design tokens. Source of truth is src/styles.css (:root and the prefers-color-scheme: dark block); keep both in sync.",
+  "color": {
+    "light": {
+      "bg": "#f6f6f5",
+      "panel": "#fbfbfa",
+      "raised": "#fefefe",
+      "hover": "#efefed",
+      "press": "#e7e7e4",
+      "line": "#e7e7e4",
+      "line-strong": "#cfcfcb",
+      "text": "#18181a",
+      "text-2": "#48484c",
+      "muted": "#707075",
+      "accent": "#18181a",
+      "accent-ink": "#fafaf9",
+      "accent-soft": "rgba(24, 24, 26, 0.07)",
+      "danger": "#9a3a30",
+      "danger-bg": "#fbe6e3",
+      "success": "#2f6a40",
+      "success-bg": "#e3f2e7",
+      "warn": "#7f5d1c",
+      "warn-bg": "#f9efd9",
+      "dot-grid": "rgba(24, 24, 26, 0.11)"
+    },
+    "dark": {
+      "bg": "#121213",
+      "panel": "#18181a",
+      "raised": "#212123",
+      "hover": "#26262a",
+      "press": "#2e2e32",
+      "line": "#2a2a2e",
+      "line-strong": "#444449",
+      "text": "#ededec",
+      "text-2": "#c4c4c6",
+      "muted": "#96969b",
+      "accent": "#ededec",
+      "accent-ink": "#18181a",
+      "accent-soft": "rgba(237, 237, 236, 0.09)",
+      "danger": "#f0a69c",
+      "danger-bg": "rgba(240, 166, 156, 0.13)",
+      "success": "#a3d8b0",
+      "success-bg": "rgba(163, 216, 176, 0.12)",
+      "warn": "#e9cb8e",
+      "warn-bg": "rgba(233, 203, 142, 0.12)",
+      "dot-grid": "rgba(237, 237, 236, 0.07)"
+    },
+    "tag-palette": {
+      "$description": "Pastel tag colours, assigned in order and cycled by clicking a tag's dot. Same in light and dark.",
+      "rose": "#f2a7a0",
+      "apricot": "#f5c28e",
+      "butter": "#e8d58a",
+      "sage": "#acd3a2",
+      "mint": "#95cdc2",
+      "sky": "#a3c3ea",
+      "lavender": "#bcb1e8",
+      "pink": "#e5abd0",
+      "sand": "#cdbca9"
+    }
+  },
+  "typography": {
+    "family": "Geist Variable (self-hosted via @fontsource-variable/geist), fallback ui-sans-serif, system-ui",
+    "base": { "size": "13px", "lineHeight": 1.45, "weight": 400 },
+    "scale": {
+      "caption": "11px / 11.5px",
+      "label": "12px, weight 500",
+      "body": "13px",
+      "section-title": "14px, weight 600",
+      "page-title": "15px, weight 600",
+      "dialog-title": "16px, weight 600",
+      "empty-state-title": "15-18px, weight 600"
+    },
+    "tracking": { "headings": "-0.01em" },
+    "numerals": "tabular-nums for counts and sizes"
+  },
+  "radius": { "xs": "4px", "sm": "6px (controls)", "md": "10px (tiles, panels, popovers, cards)", "pill": "999px (chips, view dock, floating pill, tag nodes)" },
+  "elevation": {
+    "float": "0 1px 2px rgba(24,24,26,0.06), 0 8px 24px -6px rgba(24,24,26,0.12)",
+    "float-dark": "0 1px 2px rgba(0,0,0,0.45), 0 10px 30px -8px rgba(0,0,0,0.6)",
+    "image": "0 1px 2px rgba(24,24,26,0.08), 0 4px 14px -6px rgba(24,24,26,0.16)",
+    "rule": "In-layout surfaces use a 1px border; floating surfaces use shadow only."
+  },
+  "size": { "top-bar-height": "52px", "control-height": "30px", "dock-pill-height": "40px", "touch-floating-button": "34-42px" },
+  "motion": {
+    "ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "micro": "100-160ms (hover, press, popover fade)",
+    "enter": "200-240ms (dialog rise, panel slide, toast)",
+    "grid-spring": { "type": "spring", "stiffness": 620, "damping": 50, "mass": 0.55 },
+    "reduced-motion": "all animation collapses to ~1ms under prefers-reduced-motion"
+  },
+  "grid": { "tile-size": "140-440px, continuous", "gap": "5.5% of tile size, clamped 8-22px", "page-padding": "16px" }
+}
