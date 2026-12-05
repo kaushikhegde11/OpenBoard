@@ -152,4 +152,6 @@ React, Vite, Express, [sharp](https://sharp.pixelplumbing.com) (thumbnails), [Mo
 
 ## License
 
-No license is granted. © 2026 Kaushik Hegde. All rights reserved. You may view the code here, but copying, modifying or redistributing it requires permission.
+[MIT](LICENSE) © 2026 Kaushik Hegde. You can use, copy, modify and redistribute OpenBoard freely, including commercially, as long as you keep the copyright and license notice.
+
+Contributions are welcome: open an issue or a pull request.
