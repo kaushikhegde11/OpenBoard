@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CaretRight, Plus, Trash, Images, TagSimple, UploadSimple, Selection } from '@phosphor-icons/react';
 import { isItemDrag, readDraggedItems } from '../api.js';
-import { TAG_MIME, UNTAGGED, childMap, nextColor } from '../tags.js';
+import { TAG_MIME, UNTAGGED, childMap } from '../tags.js';
 import { cls, useStoredSet } from '../hooks.js';
 import InlineEdit from './InlineEdit.jsx';
 
@@ -12,7 +12,7 @@ export const CanvasMark = ({ on }) =>
 // Sidebar navigation: Add images, All, Untagged, the folder list (slot), then the tag tree.
 export default function TagTree({
   tags, counts, total, untaggedCount, activeKey, canvasKeys, children: slot,
-  onNavigate, onOpenLibrary, onCreate, onRename, onRecolor, onReparent, onDelete, onDropItems,
+  onNavigate, onOpenLibrary, onCreate, onRename, onReparent, onDelete, onDropItems,
 }) {
   const children = useMemo(() => childMap(tags), [tags]);
   const [collapsed, toggleCollapsed] = useStoredSet('mb.tree.collapsed');
@@ -100,13 +100,7 @@ export default function TagTree({
           >
             <CaretRight size={11} weight="bold" className={cls('chev', !isCollapsed && 'open')} />
           </button>
-          <button
-            className="dot"
-            style={{ '--c': t.color }}
-            title="Change color"
-            aria-label={`Change color of ${t.name}`}
-            onClick={(e) => { e.stopPropagation(); onRecolor(id, nextColor(t.color)); }}
-          />
+          <i className="dot static" aria-hidden />
           {editing === id ? (
             <InlineEdit
               value={t.name}

@@ -22,7 +22,7 @@ const CanvasItem = memo(function CanvasItem({ item, p, selected, hiRes, dots }) 
       <img src={thumbUrl(item)} alt="" draggable={false} />
       {hiRes && <img className={cls('hi', ready && 'ready')} src={fileUrl(item)} alt="" draggable={false} onLoad={() => setReady(true)} />}
       {dots.length > 0 && (
-        <div className="tile-dots">{dots.map((c, i) => <i key={i} className="dot static" style={{ '--c': c }} />)}</div>
+        <div className="tile-dots">{dots.map((t) => <i key={t} className="dot static" />)}</div>
       )}
       {selected && <div data-handle className="cv-handle" />}
     </div>
@@ -316,7 +316,7 @@ export default function CanvasView({
               p={p}
               selected={selection.has(id)}
               hiRes={p.w * view.k * dpr > HI_RES_PX}
-              dots={p.w * view.k >= 60 ? byId.get(id).tags.filter((t) => tags[t]).slice(0, 6).map((t) => tags[t].color) : NO_DOTS}
+              dots={p.w * view.k >= 60 ? byId.get(id).tags.filter((t) => tags[t]).slice(0, 6) : NO_DOTS}
             />
           ))}
         </div>

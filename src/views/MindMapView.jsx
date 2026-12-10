@@ -56,7 +56,6 @@ function TagNode({ id, data }) {
   return (
     <div
       className={cls('mm-node', 'mm-tag', ctx.active.has(id) && 'active', (over || ctx.dropTarget === id) && 'drop')}
-      style={{ '--c': data.color }}
       onClick={() => ctx.onFilter(id)}
       onDoubleClick={() => ctx.setEditing(id)}
       {...drop}
@@ -226,7 +225,7 @@ function buildLayout(data, items, collapsed, showImages, mode, scope, rootLabel)
     const n = d.data;
     const base = { id: n.id, type: n.kind, position: { x: d.y, y: d.x - sizeOf(n) / 2 }, draggable: n.kind === 'tag', selectable: false };
     if (n.kind === 'root') return { ...base, data: { label: rootLabel, count: items.length } };
-    if (n.kind === 'tag') return { ...base, data: { name: tags[n.id].name, color: tags[n.id].color, count: counts[n.id], childCount: n.childCount, collapsed: n.collapsed } };
+    if (n.kind === 'tag') return { ...base, data: { name: tags[n.id].name, count: counts[n.id], childCount: n.childCount, collapsed: n.collapsed } };
     if (n.kind === 'untagged') return { ...base, data: { kind: 'untagged', label: n.label, count: untagged.length } };
     if (n.kind === 'nofolder') return { ...base, data: { kind: 'nofolder', count: n.count } };
     if (n.kind === 'folder') return { ...base, data: { name: data.folders[n.id].name, count: n.count } };
@@ -262,7 +261,7 @@ function MindMap({
   const [nodes, setNodes, onNodesChange] = useNodesState(layout.nodes);
   useEffect(() => setNodes(layout.nodes), [layout, setNodes]);
 
-  // Refit only when the shape of the tree changes, not on rename or recolor.
+  // Refit only when the shape of the tree changes, not on rename.
   const shapeKey = layout.nodes.map((n) => n.id).join('|');
   useEffect(() => {
     const t = setTimeout(() => fitView({ padding: FIT_PADDING, duration: 250 }), 30);

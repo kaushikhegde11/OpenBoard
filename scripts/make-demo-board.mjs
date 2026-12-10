@@ -44,14 +44,14 @@ function svgFor(w, h, bg, fg, shape, label) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${parts.join('')}</svg>`;
 }
 
-const PALETTE = { colour: '#f2a7a0', type: '#a3c3ea', layout: '#bcb1e8', texture: '#acd3a2' };
+const TAGS = ['colour', 'type', 'layout', 'texture'];
 const FOLDERS = ['calm', 'warm', 'posters'];
 
 await fs.rm(path.join(root), { recursive: true, force: true });
 await fs.mkdir(path.join(root, '.openboard'), { recursive: true });
 
 const now = Date.now();
-const tags = Object.fromEntries(Object.entries(PALETTE).map(([name, color], i) => [`t${i + 1}`, { name, parentId: null, color }]));
+const tags = Object.fromEntries(TAGS.map((name, i) => [`t${i + 1}`, { name, parentId: null }]));
 const tagId = Object.fromEntries(Object.entries(tags).map(([id, t]) => [t.name, id]));
 const folders = Object.fromEntries(FOLDERS.map((name, i) => [`f${i + 1}`, { name: name[0].toUpperCase() + name.slice(1), createdAt: now, usedAt: now - i }]));
 const folderId = Object.fromEntries(FOLDERS.map((name, i) => [name, `f${i + 1}`]));

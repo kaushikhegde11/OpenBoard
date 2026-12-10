@@ -119,14 +119,14 @@ export default function UploadCard({ batch, items = [], tags, folders, defaults,
             {(tagIds.length > 0 || hasTags.length > 0) && (
               <div className="chips">
                 {hasTags.map((t) => (
-                  <span key={`has-${t}`} className="chip already" style={{ '--c': tags[t]?.color }} title="Already tagged">
+                  <span key={`has-${t}`} className="chip already" title="Already tagged">
                     <i className="dot static" />
                     {tagPath(tags, t)}
                     <span className="chip-note">Already</span>
                   </span>
                 ))}
                 {newTags.map((t) => (
-                  <span key={t} className="chip" style={{ '--c': tags[t]?.color }}>
+                  <span key={t} className="chip">
                     <i className="dot static" />
                     {tagPath(tags, t)}
                     <button type="button" aria-label={`Remove tag ${tags[t]?.name}`} onClick={() => setTagIds((l) => l.filter((x) => x !== t))}>

@@ -37,7 +37,7 @@ function CardMenu({ hasCanvas, onCanvas, onRename, onDelete }) {
   );
 }
 
-function Card({ id, name, subtitle, color, count, cover, hasCanvas, onOpen, onCanvas, onRename, onDelete, onDropItems, isFolder }) {
+function Card({ id, name, subtitle, count, cover, hasCanvas, onOpen, onCanvas, onRename, onDelete, onDropItems, isFolder }) {
   const [editing, setEditing] = useState(false);
   const [over, setOver] = useState(false);
   return (
@@ -57,7 +57,7 @@ function Card({ id, name, subtitle, color, count, cover, hasCanvas, onOpen, onCa
       </div>
       <div className="lib-meta">
         <div className="lib-title">
-          {isFolder ? <FolderSimple size={14} aria-hidden /> : <i className="dot static" style={{ '--c': color }} />}
+          {isFolder ? <FolderSimple size={14} aria-hidden /> : <i className="dot static" />}
           {editing ? (
             <InlineEdit value={name} onDone={(v) => { setEditing(false); if (v && v !== name) onRename(id, v); }} />
           ) : (
@@ -143,7 +143,6 @@ export default function LibraryView({
         id={id}
         name={section.name}
         subtitle={parent && `in ${parent}`}
-        color={section.color}
         isFolder={isFolders}
         count={members.get(id)?.length || 0}
         cover={(members.get(id) || []).slice(0, 4)}

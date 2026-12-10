@@ -45,17 +45,9 @@
       "warn-bg": "rgba(233, 203, 142, 0.12)",
       "dot-grid": "rgba(237, 237, 236, 0.07)"
     },
-    "tag-palette": {
-      "$description": "Pastel tag colours, assigned in order and cycled by clicking a tag's dot. Same in light and dark.",
-      "rose": "#f2a7a0",
-      "apricot": "#f5c28e",
-      "butter": "#e8d58a",
-      "sage": "#acd3a2",
-      "mint": "#95cdc2",
-      "sky": "#a3c3ea",
-      "lavender": "#bcb1e8",
-      "pink": "#e5abd0",
-      "sand": "#cdbca9"
+    "tag": {
+      "$description": "The one tag colour. Every tag uses it: dot 100%, chip fill 32%, partial-chip outline 80% (+10% text), mind-map node border 50%, mind-map hover 10%. Same in light and dark. Source: --tag in src/styles.css.",
+      "value": "#a3c3ea"
     }
   },
   "typography": {

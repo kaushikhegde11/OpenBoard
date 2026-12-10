@@ -253,7 +253,6 @@ export default function App() {
     [run],
   );
   const renameTag = (id, name) => run(api.updateTag(id, { name }));
-  const recolorTag = (id, color) => run(api.updateTag(id, { color }));
   const reparentTag = (id, parentId) => run(api.updateTag(id, { parentId }));
   const deleteTag = (id) => {
     const n = counts[id] || 0;
@@ -466,7 +465,7 @@ export default function App() {
 
   const pills = isImagePage ? [
     ...filters.folders.map((id) => ({ key: `f-${id}`, label: folders[id]?.name, icon: true, remove: () => setFilters((f) => ({ ...f, folders: f.folders.filter((x) => x !== id) })) })),
-    ...filters.tags.map((id) => ({ key: `t-${id}`, label: tags[id]?.name, color: tags[id]?.color, remove: () => setFilters((f) => ({ ...f, tags: f.tags.filter((x) => x !== id) })) })),
+    ...filters.tags.map((id) => ({ key: `t-${id}`, label: tags[id]?.name, tag: true, remove: () => setFilters((f) => ({ ...f, tags: f.tags.filter((x) => x !== id) })) })),
     ...filters.types.map((t) => ({ key: `x-${t}`, label: t.toUpperCase(), remove: () => setFilters((f) => ({ ...f, types: f.types.filter((x) => x !== t) })) })),
     ...(filters.untagged ? [{ key: 'u', label: 'Untagged', remove: () => setFilters((f) => ({ ...f, untagged: false })) }] : []),
     ...(filters.hasSource ? [{ key: 's', label: 'Has source link', remove: () => setFilters((f) => ({ ...f, hasSource: false })) }] : []),
@@ -514,7 +513,6 @@ export default function App() {
             onOpenLibrary={() => open('tags')}
             onCreate={createTag}
             onRename={renameTag}
-            onRecolor={recolorTag}
             onReparent={reparentTag}
             onDelete={deleteTag}
             onDropItems={dropOnTag}
@@ -585,7 +583,7 @@ export default function App() {
             {pills.map((p) => (
               <button key={p.key} className="filter-pill" onClick={p.remove} aria-label={`Remove filter ${p.label}`}>
                 {p.icon && <FolderSimple size={12} weight="fill" aria-hidden />}
-                {p.color && <i className="dot static" style={{ '--c': p.color }} />}
+                {p.tag && <i className="dot static" />}
                 <span>{p.label}</span>
                 <X size={11} weight="bold" aria-hidden />
               </button>
@@ -602,7 +600,6 @@ export default function App() {
                 count={countLabel}
                 section={route.section}
                 id={route.id}
-                color={route.section === 'tags' && route.id ? tags[route.id]?.color : null}
                 name={sectionName}
                 onRename={(name) => (route.section === 'folders' ? renameFolder(route.id, name) : renameTag(route.id, name))}
                 onDelete={() => (route.section === 'folders' ? deleteFolder(route.id) : deleteTag(route.id))}
@@ -637,7 +634,6 @@ export default function App() {
               target={target && {
                 kind: target.section === 'folders' ? 'folder' : 'tag',
                 name: (target.section === 'folders' ? folders : tags)[target.id]?.name,
-                color: target.section === 'tags' ? tags[target.id]?.color : null,
               }}
               onClearTarget={() => setUploadTarget(null)}
             />

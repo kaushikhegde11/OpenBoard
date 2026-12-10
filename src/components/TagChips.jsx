@@ -26,7 +26,6 @@ export default function TagChips({ items, tags, usage, onAssign, onUnassign, emp
           <span
             key={t}
             className={cls('chip', partial && 'partial')}
-            style={{ '--c': tags[t].color }}
             title={partial ? `On ${n} of ${items.length}. Click to add to all.` : tagPath(tags, t)}
             onClick={() => partial && onAssign(ids, t)}
           >

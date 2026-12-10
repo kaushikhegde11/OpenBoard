@@ -42,7 +42,7 @@ const Tile = memo(function Tile({ item, box, selected, tags, onSelect, order, se
       {selected && <span className="tile-check" aria-hidden><Check size={12} weight="bold" /></span>}
       {dots.length > 0 && (
         <div className="tile-dots">
-          {dots.map((t) => <i key={t} className="dot static" style={{ '--c': tags[t].color }} title={tags[t].name} />)}
+          {dots.map((t) => <i key={t} className="dot static" title={tags[t].name} />)}
         </div>
       )}
       <figcaption>{fileName(item.id)}</figcaption>

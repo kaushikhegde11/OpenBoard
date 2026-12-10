@@ -28,7 +28,7 @@ export default function UploadView({ recent, selection, onSelect, onFiles, onCho
         {target && (
           <span className="target-chip">
             Adding to
-            {target.kind === 'folder' ? <FolderSimple size={13} weight="fill" aria-hidden /> : <i className="dot static" style={{ '--c': target.color }} />}
+            {target.kind === 'folder' ? <FolderSimple size={13} weight="fill" aria-hidden /> : <i className="dot static" />}
             <strong>{target.name}</strong>
             <button type="button" aria-label={`Don't add to ${target.name}`} onClick={onClearTarget}><X size={11} weight="bold" /></button>
           </span>

@@ -10,8 +10,6 @@ const META = '.openboard';
 const THUMB_SIZE = 720;
 // Refuse to decode images over ~200 megapixels, so a tiny file that expands to a huge image can't exhaust memory.
 const MAX_PIXELS = 200_000_000;
-const PALETTE = ['#f2a7a0', '#f5c28e', '#e8d58a', '#acd3a2', '#95cdc2', '#a3c3ea', '#bcb1e8', '#e5abd0', '#cdbca9'];
-const OLD_PALETTE = ['#e8a33d', '#e06c5f', '#d16ba5', '#9b7be0', '#5b8def', '#3fb1b1', '#5fb36b', '#b5a642', '#a1887f'];
 
 export function resolveRoot(raw) {
   const expanded = raw.startsWith('~') ? path.join(os.homedir(), raw.slice(1)) : raw;
@@ -106,11 +104,9 @@ export class Store {
       it.source ??= '';
       it.note ??= '';
     }
-    // Earlier versions used saturated tag colours; move them to the pastel set at the same position.
-    for (const tag of Object.values(this.db.tags)) {
-      const i = OLD_PALETTE.indexOf(tag.color);
-      if (i >= 0) tag.color = PALETTE[i];
-    }
+    // Tags no longer have their own colour (every tag uses the one --tag colour in the UI).
+    // Older boards stored one per tag; drop it so it is gone from db.json on the next save.
+    for (const tag of Object.values(this.db.tags)) delete tag.color;
   }
 
   // Runs operations one at a time so scans and edits never interleave.
@@ -341,14 +337,13 @@ export class Store {
     });
   }
 
-  createTag({ name, parentId = null, color }) {
+  createTag({ name, parentId = null }) {
     return this.serial(async () => {
       const label = String(name ?? '').trim().slice(0, 120);
       if (!label) throw httpError(400, 'Tag name required');
       if (parentId && !this.db.tags[parentId]) throw httpError(400, 'Parent tag not found');
       const id = crypto.randomUUID().slice(0, 8);
-      const n = Object.keys(this.db.tags).length;
-      this.db.tags[id] = { name: label, parentId: parentId || null, color: color || PALETTE[n % PALETTE.length] };
+      this.db.tags[id] = { name: label, parentId: parentId || null };
       await this.save();
       return { ...this.snapshot(), created: id };
     });
@@ -363,7 +358,6 @@ export class Store {
         if (!label) throw httpError(400, 'Tag name required');
         tag.name = label;
       }
-      if (patch.color !== undefined) tag.color = String(patch.color);
       if (patch.parentId !== undefined) {
         const parentId = patch.parentId || null;
         if (parentId && !this.db.tags[parentId]) throw httpError(400, 'Parent tag not found');

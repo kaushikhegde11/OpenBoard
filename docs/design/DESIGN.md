@@ -1,6 +1,6 @@
 # OpenBoard design system
 
-OpenBoard is a tool for collecting and arranging visual references, so the interface stays out of the images' way. It uses one quiet neutral palette, one off-black primary, pastel colour only where it carries meaning, and floating controls that sit over the work instead of boxing it in.
+OpenBoard is a tool for collecting and arranging visual references, so the interface stays out of the images' way. It uses one quiet neutral palette, one off-black primary, one pastel for tags, pastel state colours only where they carry meaning, and floating controls that sit over the work instead of boxing it in.
 
 Files in this folder:
 
@@ -17,7 +17,7 @@ The source of truth is `src/styles.css` (the `:root` block and its `prefers-colo
 
 1. **Images first.** Chrome is neutral and low-contrast so references keep their own colour. Controls float over content instead of sitting in bands.
 2. **One primary.** The only "brand" colour is off-black (`#18181a`), which flips to off-white (`#ededec`) in dark mode. It marks the primary action, the active view and selection.
-3. **Colour means something.** Pastels mark tag identity and states (error, delete, success, warning), and nothing else.
+3. **Colour means something.** One pastel marks tags; pastel states mark error, delete, success and warning. Nothing else is coloured. Tags are told apart by name, not colour.
 4. **Quiet until touched.** Secondary actions (rename, delete, add child) appear on hover or focus; hints use the muted tone.
 5. **Every state designed.** Loading shows skeletons, empty states offer a next step, errors name the fix, and disabled and focused controls look different from idle ones.
 
@@ -49,15 +49,18 @@ The source of truth is `src/styles.css` (the `:root` block and its `prefers-colo
 | Success | `#2f6a40` | `#e3f2e7` | `#a3d8b0` | 12% `#a3d8b0` |
 | Warning | `#7f5d1c` | `#f9efd9` | `#e9cb8e` | 12% `#e9cb8e` |
 
-### Tag palette
+### Tag colour
 
-Tags take pastels in this order, and clicking a tag's dot cycles to the next one. The same palette is used in both themes. Dots get a 1px inner ring, so the light ones still read on near-white.
+Every tag uses one colour, `--tag` (`#a3c3ea`, sky), in both themes. Tags don't have their own colours and there is nothing to pick or cycle: a tag is told apart by its name. To restyle all tags, change `--tag` in `src/styles.css`.
 
-| Name | Hex | Name | Hex | Name | Hex |
-|---|---|---|---|---|---|
-| Rose | `#f2a7a0` | Sage | `#acd3a2` | Lavender | `#bcb1e8` |
-| Apricot | `#f5c28e` | Mint | `#95cdc2` | Pink | `#e5abd0` |
-| Butter | `#e8d58a` | Sky | `#a3c3ea` | Sand | `#cdbca9` |
+| Use | Value |
+|---|---|
+| Dot (sidebar, tiles, canvas, pickers, filter pills) | `--tag`, with a 1px inner ring so it reads on near-white |
+| Chip fill | 32% `--tag` |
+| Partial chip ("only some selected images") | 1px outline, 80% `--tag` + 10% `--text` |
+| Mind-map tag node | border 50% `--tag`, hover fill 10% `--tag` |
+
+Sky was picked because it sits apart from the state colours (rose is danger, sage success, butter warning), so a tag never reads as a status.
 
 ### Contrast (WCAG 2.x)
 
@@ -138,7 +141,7 @@ Phosphor icons only (`@phosphor-icons/react`): regular weight, fill for active s
 | Upload page and card | `UploadView.jsx`, `UploadCard.jsx`: nothing is saved until "Add image", and closing asks before discarding |
 | Pickers | `TagPicker.jsx` (combobox), `FolderPicker.jsx` (Recent, New folder, All folders) |
 | Sort and filter | `SortFilter.jsx` |
-| Chips | Tag chips are tinted with the tag colour (32%). Dashed chips mean "only some selected images have this" |
+| Chips | Tag chips are tinted with `--tag` (32%). Outlined chips mean "only some selected images have this" |
 
 ## Accessibility
 

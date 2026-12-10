@@ -140,7 +140,7 @@ Back up the whole folder, including the hidden `.openboard/` (press ⌘⇧. in F
 
 ## Documentation
 
-- [Design system](docs/design/DESIGN.md): principles, colours (light and dark), tag palette, type, spacing, motion, components
+- [Design system](docs/design/DESIGN.md): principles, colours (light and dark), the tag colour, type, spacing, motion, components
 - [Design tokens](docs/design/design-tokens.json): the same, as data
 - [Style guide](docs/design/styleguide.html): open in a browser for swatches, type and components
 - [Architecture](docs/architecture.md): storage format, API, code map

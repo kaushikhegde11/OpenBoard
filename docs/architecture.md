@@ -29,7 +29,7 @@ browser (React + Vite)  ⇄  Express server (server/)  ⇄  your board folder
   "version": 2,
   "items":    { "<relative/path.jpg>": { "tags": [], "folders": [], "source": "", "note": "",
                                          "addedAt": 0, "v": 0, "size": 0, "w": 0, "h": 0, "hash": "" } },
-  "tags":     { "<id>": { "name": "", "parentId": null, "color": "#a3c3ea" } },
+  "tags":     { "<id>": { "name": "", "parentId": null } },
   "folders":  { "<id>": { "name": "", "createdAt": 0, "usedAt": 0 } },
   "canvases": { "all" | "untagged" | "tag:<id>" | "folder:<id>": { "<itemId>": { "x": 0, "y": 0, "w": 260, "z": 1 } } }
 }
@@ -44,7 +44,7 @@ browser (React + Vite)  ⇄  Express server (server/)  ⇄  your board folder
 | POST | `/api/upload` | Raw image body; headers `x-filename`, optional `x-tags`. Returns `{ id, duplicate }` |
 | PATCH | `/api/items` | `{ ids, add, remove, addFolders, removeFolders, source, note }` |
 | DELETE | `/api/items` | `{ ids }`: move the files to `.openboard/trash/` |
-| POST, PATCH, DELETE | `/api/tags[/:id]` | Create, rename, recolour, re-parent, delete |
+| POST, PATCH, DELETE | `/api/tags[/:id]` | Create `{ name, parentId }`, rename or re-parent `{ name, parentId }`, delete |
 | POST, PATCH, DELETE | `/api/folders[/:id]` | Create, rename, delete (images stay) |
 | PUT, DELETE | `/api/canvas/:key` | Save or reset one section's canvas |
 | GET | `/files/*`, `/thumbs/*` | Originals and thumbnails (immutable-cached by `?v=<mtime>`) |

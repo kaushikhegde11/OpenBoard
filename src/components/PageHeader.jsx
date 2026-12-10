@@ -4,7 +4,7 @@ import InlineEdit from './InlineEdit.jsx';
 
 // Title row under the top bar: where you are, how many images, and rename/delete for folders and tags.
 // The view switch and canvas action float just below it (ViewDock).
-export default function PageHeader({ crumbs, count, section, id, color, name, onRename, onDelete }) {
+export default function PageHeader({ crumbs, count, section, id, name, onRename, onDelete }) {
   const [editing, setEditing] = useState(false);
   const editable = (section === 'folders' || section === 'tags') && id;
   const last = crumbs.length - 1;
@@ -15,7 +15,7 @@ export default function PageHeader({ crumbs, count, section, id, color, name, on
         {crumbs.map((c, i) => (
           <span key={i} className="crumb">
             {i > 0 && <CaretRight size={11} weight="bold" className="crumb-sep" aria-hidden />}
-            {i === last && color && <i className="dot static" style={{ '--c': color }} />}
+            {i === last && section === 'tags' && id && <i className="dot static" />}
             {i === last && editing ? (
               <InlineEdit value={name} onDone={(v) => { setEditing(false); if (v && v !== name) onRename(v); }} />
             ) : c.onClick ? (

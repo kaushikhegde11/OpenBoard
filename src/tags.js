@@ -1,5 +1,3 @@
-export const PALETTE = ['#f2a7a0', '#f5c28e', '#e8d58a', '#acd3a2', '#95cdc2', '#a3c3ea', '#bcb1e8', '#e5abd0', '#cdbca9'];
-
 export const UNTAGGED = '__untagged';
 
 // parentId -> sorted child ids ('' key holds root tags)
@@ -40,5 +38,3 @@ export function tagCounts(tags, items) {
 }
 
 export const TAG_MIME = 'application/x-openboard-tag';
-
-export const nextColor = (color) => PALETTE[(PALETTE.indexOf(color) + 1) % PALETTE.length];

@@ -15,7 +15,7 @@ export default function TagPicker({ tags, exclude = new Set(), onPick, onCreate,
     const needle = text.toLowerCase();
     const list = Object.keys(tags)
       .filter((tid) => !exclude.has(tid))
-      .map((tid) => ({ kind: 'tag', id: tid, label: tagPath(tags, tid), color: tags[tid].color }))
+      .map((tid) => ({ kind: 'tag', id: tid, label: tagPath(tags, tid) }))
       .filter((o) => o.label.toLowerCase().includes(needle))
       .sort((a, b) => a.label.localeCompare(b.label))
       .slice(0, 30);
@@ -67,7 +67,7 @@ export default function TagPicker({ tags, exclude = new Set(), onPick, onCreate,
               onMouseEnter={() => setHi(i)}
               onClick={() => choose(o)}
             >
-              {o.kind === 'tag' ? <i className="dot static" style={{ '--c': o.color }} /> : <Plus size={12} weight="bold" />}
+              {o.kind === 'tag' ? <i className="dot static" /> : <Plus size={12} weight="bold" />}
               {o.label}
             </li>
           ))}

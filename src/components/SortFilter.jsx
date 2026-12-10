@@ -34,11 +34,11 @@ function Menu({ label, icon, badge, children, className, align = 'right' }) {
   );
 }
 
-function Check2({ on, label, count, color, onToggle, depth = 0 }) {
+function Check2({ on, label, count, isTag, onToggle, depth = 0 }) {
   return (
     <button type="button" data-opt role="menuitemcheckbox" aria-checked={on} className={cls('fp-row', on && 'on')} style={{ paddingLeft: 8 + depth * 14 }} onClick={onToggle}>
       <span className="fp-check">{on && <Check size={11} weight="bold" />}</span>
-      {color && <i className="dot static" style={{ '--c': color }} />}
+      {isTag && <i className="dot static" />}
       <span className="fp-name">{label}</span>
       {count !== undefined && <span className="tag-count">{count || ''}</span>}
     </button>
@@ -88,7 +88,7 @@ export default function SortFilter({ sort, onSort, sorts = SORTS, showFilter = t
             <div className="fp-section">
               <div className="fp-head">Tags</div>
               {tagRows.length ? tagRows.map(([id, depth]) => (
-                <Check2 key={id} depth={depth} on={filters.tags.includes(id)} label={tags[id].name} color={tags[id].color} count={counts[id]} onToggle={() => toggle('tags', id)} />
+                <Check2 key={id} depth={depth} on={filters.tags.includes(id)} label={tags[id].name} isTag count={counts[id]} onToggle={() => toggle('tags', id)} />
               )) : <p className="fp-empty">No tags yet.</p>}
             </div>
             <div className="fp-section">
